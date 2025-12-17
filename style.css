@@ -1,0 +1,603 @@
+/* CSS Reset & Variables */
+:root {
+    --bg-dark: #020617;
+    /* Deepest Midnight */
+    --bg-darker: #000000;
+    --bg-card: rgba(15, 23, 42, 0.6);
+    /* Glassy Slate */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --accent: #00f3ff;
+    /* Neon Cyan */
+    --accent-glow: rgba(0, 243, 255, 0.5);
+    --accent-secondary: #bc13fe;
+    /* Electric Purple */
+    --accent-secondary-glow: rgba(188, 19, 254, 0.5);
+
+    --border: rgba(255, 255, 255, 0.1);
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --container-width: 1200px;
+    --section-padding: 100px 0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    letter-spacing: 0.02em;
+}
+
+/* Night Sky / Grid Background */
+.grid-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(188, 19, 254, 0.08) 0%, transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08) 0%, transparent 25%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Vignette overlay */
+.grid-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 20%, var(--bg-dark) 120%);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    color: #fff;
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Utilities */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section {
+    padding: var(--section-padding);
+}
+
+/* Glassmorphism Classes */
+.alt-bg {
+    background: linear-gradient(180deg, rgba(2, 6, 23, 0) 0%, rgba(30, 41, 59, 0.3) 50%, rgba(2, 6, 23, 0) 100%);
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    position: relative;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Neon Underline */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    box-shadow: 0 0 20px var(--accent-glow);
+    border-radius: 2px;
+}
+
+.highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+    text-shadow: 0 0 20px var(--accent-glow);
+    position: relative;
+}
+
+.highlight::before {
+    content: attr(data-text);
+    /* Requires matching data-text attribute in HTML for full effect, but fallback is readable */
+    position: absolute;
+    color: var(--accent);
+    opacity: 0.3;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    /* Futuristic rounded */
+    font-weight: 600;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.button-primary {
+    background: rgba(0, 243, 255, 0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+}
+
+.button-primary:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 0 0 30px var(--accent-glow);
+    transform: scale(1.05);
+}
+
+.button-secondary {
+    background: transparent;
+    border-color: var(--text-secondary);
+    color: var(--text-secondary);
+    margin-left: 1rem;
+}
+
+.button-secondary:hover {
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+    background-color: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(20px);
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 100px;
+    padding: 0.8rem 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.dot {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.nav-list {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.nav-link:not(.button):hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Remove button padding for nav link contact if it has button class inside nav */
+.nav-link.button-primary {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.8rem;
+}
+
+/* Hero Section */
+.hero-section {
+    padding-top: 220px;
+    padding-bottom: 50px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-subtitle {
+    color: var(--accent-secondary);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px var(--accent-secondary-glow);
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    max-width: 550px;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.5rem;
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.05), transparent);
+}
+
+/* Gear Animation in Hero */
+.hero-visual {
+    position: relative;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gear-assembly {
+    position: relative;
+    width: 350px;
+    height: 350px;
+}
+
+.gear {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.05);
+    /* Very subtle base */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.5s ease;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.1));
+}
+
+.gear i {
+    font-size: 100%;
+}
+
+.gear:hover {
+    color: var(--accent);
+    filter: drop-shadow(0 0 20px var(--accent-glow));
+}
+
+.gear-1 {
+    font-size: 12rem;
+    top: 0;
+    left: 0;
+    animation: rotate 20s linear infinite;
+}
+
+.gear-2 {
+    font-size: 8rem;
+    bottom: 20px;
+    right: 0;
+    animation: rotate-reverse 15s linear infinite;
+}
+
+.gear-3 {
+    font-size: 5rem;
+    top: 50%;
+    left: 45%;
+    color: var(--accent);
+    /* Center gear glows */
+    opacity: 0.8;
+    animation: rotate 10s linear infinite;
+    filter: drop-shadow(0 0 15px var(--accent-glow));
+}
+
+/* About Grid */
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.about-card {
+    background-color: var(--bg-card);
+    padding: 3rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Card Glow Effect */
+.about-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(0, 243, 255, 0.1), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.about-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 40px -10px rgba(0, 243, 255, 0.2);
+}
+
+.about-card:hover::before {
+    opacity: 1;
+}
+
+.icon {
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 20px var(--accent-glow);
+}
+
+.about-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.about-card p {
+    color: var(--text-secondary);
+}
+
+/* Timeline/Experience */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50px;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-secondary));
+    box-shadow: 0 0 10px var(--accent-glow);
+    opacity: 0.5;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 120px;
+    margin-bottom: 5rem;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: 41px;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background-color: var(--bg-dark);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 15px var(--accent-glow);
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+    transform: scale(1.3);
+    background-color: var(--accent);
+    box-shadow: 0 0 30px var(--accent-glow);
+}
+
+.timeline-date {
+    position: absolute;
+    left: -20px;
+    top: 0;
+    width: 120px;
+    text-align: right;
+    font-family: var(--font-heading);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+    transform: translateX(-100%);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.timeline-content {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+}
+
+.timeline-content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.timeline-content h4 {
+    color: var(--accent-secondary);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tags li {
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tags li:hover {
+    border-color: var(--accent);
+}
+
+/* Education */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 3rem;
+}
+
+.edu-card {
+    background: var(--bg-card);
+    border-left: 4px solid var(--accent-secondary);
+    padding: 2.5rem;
+    border-radius: 0 12px 12px 0;
+    transition: all 0.3s ease;
+}
+
+.edu-card:hover {
+    background: rgba(188, 19, 254, 0.1);
+    box-shadow: 0 0 30px rgba(188, 19, 254, 0.1);
+}
+
+.edu-year {
+    color: var(--accent-secondary);
+    text-shadow: 0 0 10px var(--accent-secondary-glow);
+}
+
+/* Contact */
+.central-content {
+    text-align: center;
+    max-width: 800px;
+    background: rgba(15, 23, 42, 0.4);
+    padding: 4rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+}
+
+.huge-btn {
+    font-size: 1.5rem;
+    padding: 1.5rem 4rem;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--bg-dark), rgba(0, 243, 255, 0.1));
+    border: 2px solid var(--accent);
+}
+
+.huge-btn:hover {
+    background: var(--accent);
+    color: var(--bg-dark);
+}
+
+.social-links a {
+    font-size: 2rem;
+    color: var(--text-secondary);
+    margin: 0 1rem;
+}
+
+.social-links a:hover {
+    color: var(--accent);
+    filter: drop-shadow(0 0 15px var(--accent-glow));
+    transform: translateY(-5px) scale(1.1);
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 0;
+    background-color: #000;
+}
+
+@media (max-width: 768px) {
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        border-radius: 0;
+        transform: none;
+        padding: 1rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .timeline::before {
+        left: 0;
+    }
+
+    .timeline-item {
+        padding-left: 30px;
+    }
+
+    .timeline-dot {
+        left: -9px;
+    }
+
+    .timeline-date {
+        position: relative;
+        left: 0;
+        text-align: left;
+        transform: none;
+        margin-bottom: 1rem;
+        display: block;
+    }
+}
