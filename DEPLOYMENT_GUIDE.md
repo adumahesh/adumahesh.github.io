@@ -49,3 +49,24 @@ git push -u origin main
 6. You will see a bar at the top saying: "Your site is live at..."
 
 **🎉 Done! Your portfolio is now online.**
+
+## Alternative: Using GitHub Desktop (Easier Deployment)
+
+If you prefer a visual interface over the terminal:
+
+1.  **Download & Install**: Get [GitHub Desktop](https://desktop.github.com/).
+2.  **Add Repository**:
+    *   Open GitHub Desktop.
+    *   Go to **File** > **Add Local Repository**.
+    *   Choose this folder: `/Users/adu/.gemini/antigravity/scratch/mech_portfolio`
+    *   Click **Add Repository**.
+3.  **Publish**:
+    *   Click the **Publish repository** button in the top toolbar.
+    *   **Name**: `adumahesh.github.io` (or `my-portfolio`).
+    *   **Uncheck** "Keep this code private" (Required for free hosting).
+    *   Click **Publish Repository**.
+4.  **Enable Pages**:
+    *   Go to your repository on GitHub.com.
+    *   Go to **Settings** > **Pages**.
+    *   Select Branch: `main` > Save.
+
