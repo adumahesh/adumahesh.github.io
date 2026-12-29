@@ -1,4 +1,31 @@
-// Front-Page Intro Carousel
+// Show fixed top navigation only after scrolling past the front-page showcase
+const siteHeader = document.querySelector('.header');
+const welcomeSection = document.querySelector('#welcome');
+
+function updateHeaderVisibility() {
+    if (!siteHeader) return;
+    const threshold = welcomeSection ? Math.max(120, welcomeSection.offsetHeight * 0.55) : 160;
+    const shouldShow = window.scrollY > threshold;
+    siteHeader.classList.toggle('visible', shouldShow);
+    if (!shouldShow) {
+        const nav = document.querySelector('.nav-list');
+        const btn = document.querySelector('.mobile-menu-btn');
+        if (nav && nav.classList.contains('active')) {
+            nav.classList.remove('active');
+            const icon = btn && btn.querySelector('i');
+            if (icon) {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    }
+}
+
+window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
+window.addEventListener('resize', updateHeaderVisibility);
+updateHeaderVisibility();
+
+// Front-Page Intro Carousel (starts collapsed showing only icon buttons + photo; click to reveal)
 const carousel = document.querySelector('.intro-carousel');
 if (carousel) {
     const track = carousel.querySelector('.carousel-track');
@@ -7,11 +34,11 @@ if (carousel) {
     const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
     const prevBtn = carousel.querySelector('.carousel-arrow.prev');
     const nextBtn = carousel.querySelector('.carousel-arrow.next');
-    let currentIndex = 0;
-    let autoTimer = null;
+    let currentIndex = -1;
 
     function goToSlide(index) {
         currentIndex = (index + slides.length) % slides.length;
+        carousel.classList.remove('is-collapsed');
         track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
         slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
@@ -23,40 +50,42 @@ if (carousel) {
         dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
     }
 
-    function startAuto() {
-        stopAuto();
-        autoTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+    function collapseCarousel() {
+        currentIndex = -1;
+        carousel.classList.add('is-collapsed');
+        slides.forEach(s => s.classList.remove('active'));
+        tabs.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
+        dots.forEach(d => d.classList.remove('active'));
     }
 
-    function stopAuto() {
-        if (autoTimer) {
-            clearInterval(autoTimer);
-            autoTimer = null;
-        }
-    }
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => {
+            if (currentIndex === i) {
+                collapseCarousel();
+            } else {
+                goToSlide(i);
+            }
+        });
+    });
 
-    tabs.forEach((tab, i) => tab.addEventListener('click', () => { goToSlide(i); startAuto(); }));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startAuto(); }));
-    if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIndex - 1); startAuto(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); startAuto(); });
-
-    carousel.addEventListener('mouseenter', stopAuto);
-    carousel.addEventListener('mouseleave', startAuto);
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex <= 0 ? slides.length - 1 : currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
 
     let touchStartX = 0;
     carousel.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].clientX;
-        stopAuto();
     }, { passive: true });
     carousel.addEventListener('touchend', (e) => {
+        if (currentIndex === -1) return;
         const diff = e.changedTouches[0].clientX - touchStartX;
         if (Math.abs(diff) > 40) {
             goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
         }
-        startAuto();
     }, { passive: true });
-
-    startAuto();
 }
 
 // Mobile Menu Toggle
