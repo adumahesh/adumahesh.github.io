@@ -21,7 +21,7 @@
     <meta property="og:title" content="Aditya Mahesh | Piping Engineer in Singapore (NTU, NUS)">
     <meta property="og:description"
         content="Portfolio of Aditya Mahesh, a Piping Engineer in Singapore at Seatrium. MSc candidate at NUS and Mechanical Engineering graduate from NTU.">
-    <meta property="og:image" content="https://adumahesh.github.io/images/preview.jpg">
+    <meta property="og:image" content="https://adumahesh.github.io/images/profile.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +29,7 @@
     <meta name="twitter:title" content="Aditya Mahesh | Piping Engineer in Singapore (NTU, NUS)">
     <meta name="twitter:description"
         content="Portfolio of Aditya Mahesh, a Piping Engineer in Singapore at Seatrium. MSc candidate at NUS and Mechanical Engineering graduate from NTU.">
-    <meta name="twitter:image" content="https://adumahesh.github.io/images/preview.jpg">
+    <meta name="twitter:image" content="https://adumahesh.github.io/images/profile.jpg">
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -105,7 +105,7 @@
         rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=5">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -133,6 +133,111 @@
     </header>
 
     <main>
+        <!-- Front Page Intro Showcase & Carousel -->
+        <section id="welcome" class="intro-showcase">
+            <div class="container">
+                <div class="intro-showcase-grid">
+                    <!-- Profile Photo -->
+                    <div class="intro-photo-card">
+                        <div class="intro-photo-frame">
+                            <img src="images/profile.jpg" alt="Aditya Mahesh">
+                        </div>
+                        <div class="intro-photo-caption">
+                            <span class="intro-status-dot"></span>
+                            <span>Aditya Mahesh &bull; Singapore</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Carousel -->
+                    <div class="intro-carousel" aria-roledescription="carousel" aria-label="Portfolio sections preview">
+                        <div class="carousel-tabs" role="tablist" aria-label="Carousel sections">
+                            <button class="carousel-tab active" data-slide="0" role="tab" aria-selected="true">AM.</button>
+                            <button class="carousel-tab" data-slide="1" role="tab" aria-selected="false">Home</button>
+                            <button class="carousel-tab" data-slide="2" role="tab" aria-selected="false">About</button>
+                            <button class="carousel-tab" data-slide="3" role="tab" aria-selected="false">Experience</button>
+                            <button class="carousel-tab" data-slide="4" role="tab" aria-selected="false">Education</button>
+                        </div>
+
+                        <div class="carousel-viewport">
+                            <div class="carousel-track">
+                                <!-- Slide 0: AM. -->
+                                <article class="carousel-slide active">
+                                    <span class="carousel-kicker">AM<span class="dot">.</span> Portfolio</span>
+                                    <h2>Aditya Mahesh</h2>
+                                    <p>Piping Engineer in Singapore at Seatrium. Mechanical Engineering MSc candidate at NUS and BEng graduate from NTU.</p>
+                                    <div class="carousel-actions">
+                                        <a href="#hero" class="button button-primary">Enter Portfolio</a>
+                                        <a href="#contact" class="button button-secondary">Contact</a>
+                                    </div>
+                                </article>
+
+                                <!-- Slide 1: Home -->
+                                <article class="carousel-slide">
+                                    <span class="carousel-kicker">01 &bull; Home</span>
+                                    <h2>Engineering Innovation &amp; Operational Excellence</h2>
+                                    <p>Passionate about maintenance, reliability, and designing technology that improves lives and drives operational impact.</p>
+                                    <div class="carousel-actions">
+                                        <a href="#hero" class="button button-primary">Go to Home</a>
+                                    </div>
+                                </article>
+
+                                <!-- Slide 2: About -->
+                                <article class="carousel-slide">
+                                    <span class="carousel-kicker">02 &bull; About</span>
+                                    <h2>Maintenance, Reliability &amp; Design</h2>
+                                    <p>Hands-on expertise in PCCE, FMEA, root cause analysis, continuous improvement, and Formula Student automotive electronics.</p>
+                                    <div class="carousel-actions">
+                                        <a href="#about" class="button button-primary">Explore About</a>
+                                    </div>
+                                </article>
+
+                                <!-- Slide 3: Experience -->
+                                <article class="carousel-slide">
+                                    <span class="carousel-kicker">03 &bull; Experience</span>
+                                    <h2>Industry &amp; Engineering Journey</h2>
+                                    <p>Piping Engineer at Seatrium, Reliability Intern at GSK, Electrical Engineer at Nanyang Venture Formula, and Robotics Intern at Whizz Mobility.</p>
+                                    <div class="carousel-actions">
+                                        <a href="#experience" class="button button-primary">View Experience</a>
+                                    </div>
+                                </article>
+
+                                <!-- Slide 4: Education -->
+                                <article class="carousel-slide">
+                                    <span class="carousel-kicker">04 &bull; Education</span>
+                                    <h2>Academic Foundation</h2>
+                                    <p>MSc in Mechanical Engineering at NUS (2026 &ndash; Present), BEng at NTU Singapore (2020 &ndash; 2024), and FAIPS Kuwait.</p>
+                                    <div class="carousel-actions">
+                                        <a href="#education" class="button button-primary">View Education</a>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+                        <div class="carousel-controls">
+                            <button class="carousel-arrow prev" aria-label="Previous slide">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <div class="carousel-dots" aria-label="Slide indicators">
+                                <button class="carousel-dot active" data-slide="0" aria-label="Go to AM. slide"></button>
+                                <button class="carousel-dot" data-slide="1" aria-label="Go to Home slide"></button>
+                                <button class="carousel-dot" data-slide="2" aria-label="Go to About slide"></button>
+                                <button class="carousel-dot" data-slide="3" aria-label="Go to Experience slide"></button>
+                                <button class="carousel-dot" data-slide="4" aria-label="Go to Education slide"></button>
+                            </div>
+                            <button class="carousel-arrow next" aria-label="Next slide">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#hero" class="intro-scroll-hint">
+                    <span>Scroll to Website Contents</span>
+                    <i class="fa-solid fa-angles-down"></i>
+                </a>
+            </div>
+        </section>
+
         <!-- Hero Section -->
         <section id="hero" class="hero-section">
             <div class="container hero-container">

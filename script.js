@@ -1,3 +1,64 @@
+// Front-Page Intro Carousel
+const carousel = document.querySelector('.intro-carousel');
+if (carousel) {
+    const track = carousel.querySelector('.carousel-track');
+    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+    const tabs = Array.from(carousel.querySelectorAll('.carousel-tab'));
+    const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
+    const prevBtn = carousel.querySelector('.carousel-arrow.prev');
+    const nextBtn = carousel.querySelector('.carousel-arrow.next');
+    let currentIndex = 0;
+    let autoTimer = null;
+
+    function goToSlide(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+        tabs.forEach((t, i) => {
+            const active = i === currentIndex;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+    }
+
+    function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(() => goToSlide(currentIndex + 1), 5000);
+    }
+
+    function stopAuto() {
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
+    }
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => { goToSlide(i); startAuto(); }));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startAuto(); }));
+    if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(currentIndex - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(currentIndex + 1); startAuto(); });
+
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+
+    let touchStartX = 0;
+    carousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        stopAuto();
+    }, { passive: true });
+    carousel.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 40) {
+            goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+        startAuto();
+    }, { passive: true });
+
+    startAuto();
+}
+
 // Mobile Menu Toggle
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
 const navList = document.querySelector('.nav-list');
