@@ -536,14 +536,14 @@ ul {
 /* Education */
 .education-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
 }
 
 .edu-card {
     background: var(--bg-card);
     border-left: 4px solid var(--accent-secondary);
-    padding: 2.5rem;
+    padding: 2rem;
     border-radius: 0 12px 12px 0;
     transition: all 0.3s ease;
 }
