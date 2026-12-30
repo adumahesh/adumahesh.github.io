@@ -378,9 +378,7 @@ ul {
     object-position: center 18%;
     border-radius: 16px;
     display: block;
-    -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 45%, transparent 98%);
-    mask-image: radial-gradient(ellipse 76% 80% at 50% 46%, #000 45%, transparent 98%);
-    filter: grayscale(100%) contrast(1.12) brightness(0.9);
+    filter: grayscale(100%) contrast(1.12) brightness(0.95);
     transition: filter 0.4s ease;
 }
 
