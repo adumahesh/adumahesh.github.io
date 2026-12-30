@@ -384,6 +384,15 @@ ul {
     align-items: center;
 }
 
+@keyframes portraitColorReveal {
+    0% {
+        filter: grayscale(100%) contrast(1.12) brightness(0.92);
+    }
+    100% {
+        filter: grayscale(0%) contrast(1.04) brightness(0.98);
+    }
+}
+
 .landing-photo-wrap img {
     width: 100%;
     max-width: 450px;
@@ -392,12 +401,16 @@ ul {
     object-position: center 18%;
     border-radius: 16px;
     display: block;
-    filter: grayscale(100%) contrast(1.12) brightness(0.95);
+    filter: grayscale(100%) contrast(1.12) brightness(0.92);
+    animation: portraitColorReveal 1.8s ease-out 0.25s forwards;
     transition: filter 0.4s ease;
 }
 
-.landing-photo-wrap img:hover {
-    filter: grayscale(0%) contrast(1.04) brightness(0.98);
+@media (prefers-reduced-motion: reduce) {
+    .landing-photo-wrap img {
+        animation: none;
+        filter: grayscale(0%) contrast(1.04) brightness(0.98);
+    }
 }
 
 /* Hero Section */
