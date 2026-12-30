@@ -1,4 +1,4 @@
-// Show fixed top navigation only after scrolling past the front-page showcase
+// Show fixed top navigation only after scrolling past the landing hero
 const siteHeader = document.querySelector('.header');
 const welcomeSection = document.querySelector('#welcome');
 
@@ -24,69 +24,6 @@ function updateHeaderVisibility() {
 window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
 window.addEventListener('resize', updateHeaderVisibility);
 updateHeaderVisibility();
-
-// Front-Page Intro Carousel (starts collapsed showing only icon buttons + photo; click to reveal)
-const carousel = document.querySelector('.intro-carousel');
-if (carousel) {
-    const track = carousel.querySelector('.carousel-track');
-    const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
-    const tabs = Array.from(carousel.querySelectorAll('.carousel-tab'));
-    const dots = Array.from(carousel.querySelectorAll('.carousel-dot'));
-    const prevBtn = carousel.querySelector('.carousel-arrow.prev');
-    const nextBtn = carousel.querySelector('.carousel-arrow.next');
-    let currentIndex = -1;
-
-    function goToSlide(index) {
-        currentIndex = (index + slides.length) % slides.length;
-        carousel.classList.remove('is-collapsed');
-        track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-        slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
-        tabs.forEach((t, i) => {
-            const active = i === currentIndex;
-            t.classList.toggle('active', active);
-            t.setAttribute('aria-selected', String(active));
-        });
-        dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
-    }
-
-    function collapseCarousel() {
-        currentIndex = -1;
-        carousel.classList.add('is-collapsed');
-        slides.forEach(s => s.classList.remove('active'));
-        tabs.forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-        });
-        dots.forEach(d => d.classList.remove('active'));
-    }
-
-    tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => {
-            if (currentIndex === i) {
-                collapseCarousel();
-            } else {
-                goToSlide(i);
-            }
-        });
-    });
-
-    dots.forEach((dot, i) => dot.addEventListener('click', () => goToSlide(i)));
-    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex <= 0 ? slides.length - 1 : currentIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
-
-    let touchStartX = 0;
-    carousel.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    carousel.addEventListener('touchend', (e) => {
-        if (currentIndex === -1) return;
-        const diff = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(diff) > 40) {
-            goToSlide(diff < 0 ? currentIndex + 1 : currentIndex - 1);
-        }
-    }, { passive: true });
-}
 
 // Mobile Menu Toggle
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
