@@ -842,7 +842,29 @@ ul {
     gap: 2rem;
 }
 
-/* ===== CONTACT TEXT ===== */
+/* ===== CONTACT QUOTE & TEXT ===== */
+.contact-quote {
+    margin-bottom: 2.5rem;
+}
+
+.contact-quote .contact-text {
+    color: var(--text-primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.65rem;
+    line-height: 1.6;
+    font-style: italic;
+    font-family: var(--font-heading);
+}
+
+.contact-quote-author {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    color: var(--accent);
+}
+
 .contact-text {
     color: var(--text-secondary);
     font-size: 1.1rem;
