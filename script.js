@@ -88,19 +88,3 @@ document.querySelectorAll('.section-title, .about-card, .timeline-item, .edu-car
     el.classList.add('fade-in-up');
     observer.observe(el);
 });
-
-// CSS for the animations (injected dynamically for simplicity or added to CSS)
-const styleSheet = document.createElement("style");
-styleSheet.textContent = `
-    .fade-in-up {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-    
-    .fade-in-up.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-`;
-document.head.appendChild(styleSheet);

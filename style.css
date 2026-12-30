@@ -1231,3 +1231,15 @@ ul {
         padding: 1rem 2rem;
     }
 }
+
+/* Scroll reveal animation (kept in CSS for strict CSP without unsafe-inline) */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
