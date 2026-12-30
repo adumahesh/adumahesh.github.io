@@ -49,12 +49,6 @@ function updateActiveNav() {
 window.addEventListener('scroll', updateActiveNav, { passive: true });
 updateActiveNav();
 
-// Resume button prints/saves clean CV view
-const resumeBtn = document.querySelector('.resume-print-btn');
-if (resumeBtn) {
-    resumeBtn.addEventListener('click', () => window.print());
-}
-
 // Mobile Menu Toggle
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
 const navList = document.querySelector('.nav-list');
