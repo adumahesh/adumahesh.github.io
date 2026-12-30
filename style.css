@@ -8,12 +8,12 @@
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
 
-    --accent: #00f3ff;
-    /* Neon Cyan */
-    --accent-glow: rgba(0, 243, 255, 0.5);
-    --accent-secondary: #bc13fe;
-    /* Electric Purple */
-    --accent-secondary-glow: rgba(188, 19, 254, 0.5);
+    --accent: #22d3ee;
+    /* Refined Executive Cyan */
+    --accent-glow: rgba(34, 211, 238, 0.3);
+    --accent-secondary: #a855f7;
+    /* Refined Violet */
+    --accent-secondary-glow: rgba(168, 85, 247, 0.28);
 
     --border: rgba(255, 255, 255, 0.1);
 
@@ -245,9 +245,10 @@ ul {
     font-weight: 500;
 }
 
-.nav-link:not(.button):hover {
+.nav-link:not(.button):hover,
+.nav-link:not(.button-primary).active {
     color: var(--accent);
-    text-shadow: 0 0 10px var(--accent-glow);
+    text-shadow: 0 0 8px var(--accent-glow);
 }
 
 /* Remove button padding for nav link contact if it has button class inside nav */
@@ -309,6 +310,9 @@ ul {
     color: var(--text-secondary);
     position: relative;
     padding-bottom: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
 }
 
 .landing-nav-link::after {
@@ -475,6 +479,16 @@ ul {
     filter: drop-shadow(0 0 15px var(--accent-glow));
 }
 
+.about-intro {
+    color: var(--text-secondary);
+    font-size: 1.12rem;
+    line-height: 1.75;
+    max-width: 780px;
+    margin: -1.5rem 0 3rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+}
+
 /* About Grid */
 .about-grid {
     display: grid;
@@ -629,6 +643,10 @@ ul {
     height: auto;
     object-fit: contain;
     display: block;
+}
+
+.company-logo img[src*="nvf.png"] {
+    filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
 }
 
 .timeline-item:hover .company-logo {
@@ -1242,4 +1260,50 @@ ul {
 .fade-in-up.visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+/* Clean print/PDF layout when clicking Resume */
+@media print {
+    body {
+        background: #fff;
+        color: #111;
+    }
+
+    .grid-background,
+    .header,
+    .landing-nav,
+    .landing-socials,
+    .landing-photo-wrap,
+    .contact-section,
+    .footer {
+        display: none !important;
+    }
+
+    .landing-hero {
+        min-height: auto;
+        padding: 0 0 1rem;
+    }
+
+    .landing-name,
+    h2,
+    h3,
+    h4 {
+        color: #111 !important;
+    }
+
+    .section {
+        padding: 1.25rem 0;
+    }
+
+    .about-card,
+    .timeline-content,
+    .edu-card {
+        background: #fff !important;
+        border: 1px solid #ddd !important;
+        box-shadow: none !important;
+    }
+
+    p {
+        color: #333 !important;
+    }
 }

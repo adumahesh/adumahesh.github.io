@@ -25,6 +25,36 @@ window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
 window.addEventListener('resize', updateHeaderVisibility);
 updateHeaderVisibility();
 
+// Scroll-spy active highlight for floating top navbar
+const navLinks = Array.from(document.querySelectorAll('.nav-list .nav-link[href^="#"]'));
+const trackedSections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+function updateActiveNav() {
+    if (!trackedSections.length) return;
+    const scrollPos = window.scrollY + 180;
+    let activeId = trackedSections[0].id;
+    trackedSections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop) {
+            activeId = sec.id;
+        }
+    });
+    navLinks.forEach(link => {
+        const isMatch = link.getAttribute('href') === `#${activeId}`;
+        link.classList.toggle('active', isMatch);
+    });
+}
+
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+// Resume button prints/saves clean CV view
+const resumeBtn = document.querySelector('.resume-print-btn');
+if (resumeBtn) {
+    resumeBtn.addEventListener('click', () => window.print());
+}
+
 // Mobile Menu Toggle
 const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
 const navList = document.querySelector('.nav-list');
