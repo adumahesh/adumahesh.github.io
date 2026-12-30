@@ -594,8 +594,9 @@ ul {
 .timeline-date {
     position: absolute;
     left: -20px;
-    top: 0;
-    width: 120px;
+    top: -2px;
+    width: 160px;
+    white-space: nowrap;
     text-align: right;
     font-family: var(--font-heading);
     color: var(--accent);
